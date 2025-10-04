@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skin Analyzer - MediaPipe + Gemini</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔬 AI Skin Analyzer</h1>
+            <p>Professional skin analysis powered by MediaPipe Face Mesh + Gemini AI</p>
+        </header>
+
+        <div class="main-interface">
+            <!-- Camera Section -->
+            <div class="camera-section">
+                <div class="camera-container">
+                    <video id="video" autoplay muted playsinline class="hidden-video"></video>
+                    <canvas id="liveCanvas"></canvas>
+                    <div class="face-guide-overlay">
+                        <div class="face-guide-frame">
+                            <div class="guide-text">Position your face here</div>
+                            <div class="guide-eyes">👁️ 👁️</div>
+                            <div class="guide-nose">👃</div>
+                            <div class="guide-mouth">👄</div>
+                        </div>
+                    </div>
+                    <div id="status" class="status">Ready to start analysis</div>
+                </div>
+                
+                <div class="controls">
+                    <button id="startCamera" class="btn btn-primary">📹 Start Camera</button>
+                    <button id="stopCamera" class="btn btn-secondary" disabled>⏹️ Stop Camera</button>
+                    <button id="capturePhoto" class="btn btn-capture" disabled>📸 Capture & Analyze</button>
+                    <button id="clearResults" class="btn btn-clear" disabled>🧹 Clear Results</button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="results-section">
+                <h3>📊 Analysis Results</h3>
+                <div class="results-container">
+                    <div id="originalImage" class="result-image">
+                        <p>Original captured image will appear here</p>
+                    </div>
+                    <div id="analyzedImage" class="result-image">
+                        <p>AI analyzed image with colored dark circles will appear here</p>
+                    </div>
+                </div>
+                
+                <div class="analysis-info">
+                    <h4>🔍 Analysis Details</h4>
+                    <div id="analysisDetails">
+                        <p>Faces detected: <span id="faceCount">0</span></p>
+                        <p>Dark circles found: <span id="darkCircleCount">0</span></p>
+                        <p>Analysis confidence: <span id="confidence">0%</span></p>
+                        <p>Processing time: <span id="processingTime">0ms</span></p>
+                    </div>
+                </div>
+
+                <div class="export-section">
+                    <button id="exportResults" class="btn btn-export" disabled>💾 Export Results</button>
+                    <button id="downloadOriginal" class="btn btn-download" disabled>📥 Download Original</button>
+                    <button id="downloadAnalyzed" class="btn btn-download" disabled>📥 Download Analyzed</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <h3>✨ How It Works</h3>
+            <div class="feature-grid">
+                <div class="feature">
+                    <h4>🎭 Face Detection</h4>
+                    <p>MediaPipe creates precise 468-point face mesh for accurate facial mapping</p>
+                </div>
+                <div class="feature">
+                    <h4>🤖 AI Analysis</h4>
+                    <p>Gemini AI analyzes captured images to detect dark circles and skin conditions</p>
+                </div>
+                <div class="feature">
+                    <h4>🎨 Visual Results</h4>
+                    <p>Colored overlays highlight detected areas with confidence scores</p>
+                </div>
+                <div class="feature">
+                    <h4>📊 Professional Output</h4>
+                    <p>Export high-quality images with analysis results for professional use</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Powered by <a href="https://mediapipe.dev/" target="_blank" rel="noopener">MediaPipe</a> + <a href="https://ai.google.dev/" target="_blank" rel="noopener">Gemini AI</a></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

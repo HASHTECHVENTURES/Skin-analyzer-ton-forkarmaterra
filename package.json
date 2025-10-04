@@ -1,0 +1,34 @@
+{
+  "name": "mediapipe-face-mesh-web",
+  "version": "1.0.0",
+  "description": "A modern web application for real-time face mesh detection using MediaPipe",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "python3 -m http.server 8000",
+    "dev": "live-server --port=8000 --open=/index.html"
+  },
+  "keywords": [
+    "mediapipe",
+    "face-mesh",
+    "computer-vision",
+    "machine-learning",
+    "webgl",
+    "javascript",
+    "face-detection",
+    "3d-landmarks"
+  ],
+  "author": "Face Mesh Web App",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/mediapipe-face-mesh-web.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/mediapipe-face-mesh-web/issues"
+  },
+  "homepage": "https://github.com/your-username/mediapipe-face-mesh-web#readme"
+}
